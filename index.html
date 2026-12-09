@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42 Love Letters | Kelas C</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Patrick+Hand&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#fff5ed;color:#624b53;font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}
+.cover{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 10% 15%,#ffdce7 0 8%,transparent 9%),radial-gradient(circle at 90% 12%,#fff0b8 0 7%,transparent 8%),linear-gradient(135deg,#fff5e9,#f8e0e9 55%,#eee5ff);position:relative;overflow:hidden}
+.cover:before{content:'🎈　🌷　✨　🎀　🎂　💌';position:absolute;top:5%;left:0;width:100%;text-align:center;font-size:clamp(22px,4vw,40px);letter-spacing:12px;animation:float 5s infinite alternate}
+.cover:after{content:'🌼　💗　🎉　🦋　🌸';position:absolute;bottom:5%;left:0;width:100%;text-align:center;font-size:clamp(22px,4vw,38px);letter-spacing:12px}
+@keyframes float{to{transform:translateY(10px) rotate(1deg)}}
+/* Animasi pembukaan amplop dan perpindahan halaman */
+.env b:before{z-index:3;transform-origin:top center;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+
+.env.opening b:before{transform:rotateX(180deg)}
+
+.env.opening span{z-index:5;animation:heartPulse .7s ease both}
+@keyframes heartPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-62%) scale(1.25)}}
+.main.page-enter{animation:pageEnter .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.panel{max-width:730px;width:100%;text-align:center;padding:clamp(25px,6vw,58px);background:#fffdf8ed;border:2px dashed #e6a8b8;border-radius:32px;box-shadow:0 20px 60px #98697822;z-index:1}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#b8758d;font-weight:700}h1{font:800 clamp(43px,9vw,78px)/.98 'Playfair Display';color:#a65f7c;margin:16px 0}p{line-height:1.7}.to{font-weight:700}.from{font:20px 'Patrick Hand';color:#a76a7c}
+.env{width:190px;height:135px;margin:28px auto 15px;position:relative;cursor:pointer;transition:.2s}.env:hover{transform:translateY(-7px) scale(1.04)}.env b{position:absolute;inset:24px 0 0;background:#e9a9b8;border-radius:8px;box-shadow:0 9px 15px #9d617033}.env b:before{content:'';position:absolute;inset:0;background:#f3c3ce;clip-path:polygon(0 0,50% 58%,100% 0)}.env b:after{content:'';position:absolute;inset:0;background:#d989a0;clip-path:polygon(0 100%,50% 42%,100% 100%)}.env span{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);font-size:47px;animation:beat 1.2s infinite}@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.open{border:0;border-radius:30px;background:#b86d88;color:white;padding:13px 24px;font-weight:700;box-shadow:0 5px #94536c}.main{max-width:1100px;margin:auto;padding:25px 18px 60px}.head{text-align:center;padding:20px}.head h2{font:700 clamp(30px,5vw,48px) 'Playfair Display';color:#a65f7c;margin:8px}.tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}.search{width:min(340px,100%);border:1px solid #e7c7ce;border-radius:30px;padding:12px 17px;background:#fffdf9}.count{font-size:13px;padding:12px;color:#967b80}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.tile{min-height:145px;border:2px solid var(--edge);border-radius:18px 8px 18px 8px;background:var(--paper);color:var(--accent);padding:14px;text-align:left;position:relative;overflow:hidden;box-shadow:0 5px var(--shade);transition:.2s}.tile:hover{transform:translateY(-5px) rotate(-1deg)}
+.tile{animation:cardArrive .48s both;animation-delay:calc(var(--i,0) * 22ms)}
+@keyframes cardArrive{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.tile:active{transform:scale(.96)}.tile:before{content:'';position:absolute;width:75px;height:75px;border-radius:50%;background:var(--edge);opacity:.35;right:-20px;top:-25px}.tile:nth-child(3n){border-style:dashed;border-radius:8px 20px}.tile:nth-child(4n){transform:rotate(.6deg)}.num{color:var(--accent);font-size:10px;letter-spacing:1.5px;font-weight:700;opacity:.7}.symbol{display:block;font:700 35px 'Playfair Display';color:var(--accent);margin:8px 0}.theme{color:var(--accent);font-size:13px;font-weight:700;display:block;max-width:115px}.sticker{position:absolute;right:12px;bottom:9px;font-size:23px}
+.modal{position:fixed;inset:0;background:#49343bbd;display:grid;place-items:center;padding:16px;z-index:4;opacity:0;transition:opacity .25s ease}.modal.open{opacity:1}.modal.closing{opacity:0}.paper{width:min(680px,100%);max-height:90vh;overflow:auto;padding:30px 34px;background:#fffaf0;border:1px solid #ead6bd;border-radius:14px;box-shadow:0 20px 70px #2c182a55;background-image:repeating-linear-gradient(transparent 0 31px,#eadfce 32px);position:relative;opacity:0;transform:perspective(900px) rotateX(-9deg) translateY(28px) scale(.96);transform-origin:top center;transition:transform .48s cubic-bezier(.2,.75,.25,1),opacity .35s ease}.modal.open .paper{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(1)}.modal.closing .paper{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(18px) scale(.97)}.paper:before{content:'';position:absolute;left:25px;top:0;bottom:0;border-left:1px solid #efc3c9}.inner{position:relative;padding-left:12px}.close{position:absolute;top:14px;right:14px;z-index:10;display:grid;place-items:center;border:0;border-radius:50%;width:42px;height:42px;background:#f3dce2;color:#86566a;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;pointer-events:auto}.tag{font:16px 'Patrick Hand';color:#b36e84}.paper h3{font:700 34px 'Playfair Display';color:#9f5d75;margin:10px 0 18px}.body{font:19px/1.75 'Patrick Hand';white-space:pre-line;color:#80505f!important}.sign{font:20px 'Patrick Hand';color:#9f5d75;margin-top:20px}.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}.nav button{border:1px solid #d8b5bf;background:#fff8f2;border-radius:25px;padding:10px 14px;color:#8d5b6d;font-weight:700}.hidden{display:none!important}.foot{text-align:center;margin:30px;font:18px 'Patrick Hand';color:#987e83}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:135px}.paper{padding:24px}.body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<section class="cover" id="cover"><div class="panel"><div class="kicker">A little birthday surprise from Class C</div><h1>42 Love<br>Letters</h1><p>Empat puluh dua surat kecil, berisi rasa terima kasih yang mungkin tidak selalu sempat kami ucapkan secara langsung.</p><div class="to">Untuk Ibu Novitasari R. Damanik, M.Si.</div><div class="env" role="button" tabindex="0" onclick="openLetters()" onkeydown="if(event.key==='Enter')openLetters()"><b></b><span>💗</span></div><div class="kicker">Klik hati untuk membuka surat</div><br><button class="open" onclick="openLetters()">Buka surat kami ✨</button><p class="from">Dengan penuh rasa sayang, Kelas C ♡</p></div></section>
+<main class="main hidden" id="main"><header class="head"><div class="kicker">A scrapbook full of gratitude</div><h2>Untuk Ibu, dari kami ♡</h2><p>Pilih satu kartu untuk membuka surat. Setiap kartu punya warna, ornamen, dan pesan berbeda.</p></header><div class="tools"><input class="search" id="search" placeholder="Cari tema surat..." oninput="filterCards()"><span class="count" id="count">42 surat</span></div><section class="grid" id="grid"></section><div class="foot">Dibuat dengan hangat oleh Kelas C · 42 little reminders that you matter 🌼</div></main>
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeLetter()"><article class="paper"><button class="close" type="button" aria-label="Tutup surat" onclick="event.stopPropagation();closeLetter()">×</button><div class="inner"><div class="tag" id="no"></div><h3 id="title"></h3><div class="body" id="body"></div><div class="sign">Dengan tulus,<br>Kami, Kelas C ♡</div><div class="nav"><button onclick="move(-1)">← Sebelumnya</button><button onclick="move(1)">Berikutnya →</button></div></div></article></div>
+<script>
+const topics=[
+["Terima Kasih, Bu","Terima kasih, Bu, karena telah hadir dalam perjalanan belajar kami. Hal-hal yang Ibu ajarkan mungkin terlihat sederhana, tetapi justru menjadi bekal yang akan kami ingat. Kami menghargai waktu, tenaga, dan perhatian yang Ibu berikan untuk kelas ini."],
+["Kesabaran yang Berarti","Mengajar bukan hanya soal menyampaikan materi. Ada banyak karakter, pertanyaan, dan situasi yang harus dihadapi. Terima kasih karena tetap membimbing kami dengan sabar. Sikap itu membuat ruang belajar terasa lebih nyaman."],
+["Ilmu yang Menetap","Tidak semua pelajaran langsung kami pahami saat pertama kali mendengarnya. Penjelasan dan arahan Ibu membantu kami melihat materi dengan lebih jelas. Semoga ilmu yang Ibu bagikan terus tumbuh manfaatnya."],
+["Ruang untuk Bertumbuh","Terima kasih telah memberi kami kesempatan untuk belajar, mencoba, dan memperbaiki kesalahan. Kami belajar bahwa proses tidak harus selalu sempurna. Yang penting, kami mau terus berkembang."],
+["Sosok yang Menginspirasi","Ada guru yang mengajarkan materi, dan ada guru yang juga mengajarkan cara memandang kehidupan. Bagi kami, Ibu telah memberikan keduanya. Semoga semangat Ibu dalam mendidik selalu terjaga."],
+["Hal Kecil, Arti Besar","Sapaan, penjelasan ulang, atau perhatian sederhana bisa berarti besar bagi mahasiswa. Terima kasih untuk setiap kebaikan yang mungkin luput kami ucapkan."],
+["Belajar Lebih Berani","Proses belajar mendorong kami untuk lebih berani memahami hal baru dan menyampaikan pemikiran. Terima kasih telah menjadi bagian dari proses tersebut."],
+["Tentang Semangat","Di tengah jadwal dan tanggung jawab yang padat, semangat belajar kadang naik turun. Arahan Ibu menjadi pengingat bagi kami untuk tetap menjalani proses. Terima kasih sudah membersamai kami."],
+["Setiap Pertanyaan Berharga","Terima kasih karena pertanyaan kami mendapat ruang dalam proses belajar. Dari bertanya, kami menyadari bahwa tidak tahu bukanlah sesuatu yang memalukan. Dari rasa ingin tahu, pemahaman berkembang."],
+["Lebih dari Nilai","Pendidikan bukan hanya tentang angka di atas kertas. Ada sikap, tanggung jawab, rasa ingin tahu, dan cara memperlakukan orang lain yang juga penting. Terima kasih telah mengingatkan kami."],
+["Bimbingan yang Hangat","Arahan Ibu membantu kami ketika materi terasa rumit atau langkah berikutnya belum jelas. Terima kasih karena telah membimbing kami melewati bagian-bagian proses tersebut."],
+["Untuk Waktu Ibu","Waktu adalah sesuatu yang berharga, dan Ibu telah meluangkan banyak waktu untuk menjalankan tanggung jawab sebagai pendidik. Terima kasih, Bu. Usaha Ibu berarti bagi kami."],
+["Kelas yang Berkesan","Setiap kelas memiliki cerita dan dinamika sendiri. Kami membawa pulang bukan hanya catatan materi, tetapi juga pengalaman belajar bersama. Terima kasih telah menjadi bagian dari cerita itu."],
+["Menghargai Proses","Kami mungkin belum selalu menjadi mahasiswa yang ideal. Namun, kami terus belajar memperbaiki diri. Terima kasih karena proses itu tetap diberi ruang dan diarahkan."],
+["Suara yang Menguatkan","Satu kalimat sederhana dapat membuat seseorang kembali yakin untuk mencoba. Terima kasih atas setiap arahan dan penguatan yang Ibu berikan."],
+["Belajar dari Keteladanan","Selain materi, kami juga memperhatikan bagaimana nilai diterapkan dalam keseharian. Ketekunan dan tanggung jawab adalah pelajaran berharga. Terima kasih telah memberi contoh."],
+["Membuka Wawasan","Terima kasih karena membantu kami melihat topik pembelajaran dengan lebih luas. Wawasan baru membuat kami lebih kritis dan tidak terburu-buru mengambil kesimpulan."],
+["Untuk Semua Usaha","Ada persiapan, pemikiran, dan usaha di balik setiap pertemuan. Kami ingin menyampaikan bahwa usaha itu tidak kami anggap sepele. Terima kasih atas dedikasi Ibu."],
+["Tetap Menjadi Inspirasi","Semoga Ibu terus menemukan alasan untuk menikmati pekerjaan yang dijalani. Kami berharap semangat Ibu dapat terus menginspirasi banyak mahasiswa."],
+["Terima Kasih Sudah Mendengar","Didengar merupakan hal penting dalam proses belajar. Terima kasih karena memberi perhatian pada dinamika dan kebutuhan kelas. Semoga komunikasi baik ini terus terjaga."],
+["Pelajaran tentang Tanggung Jawab","Kami diingatkan bahwa setiap pilihan memiliki konsekuensi dan setiap tugas perlu dijalankan dengan tanggung jawab. Terima kasih telah membantu kami memahami nilai itu."],
+["Membuat Kami Berpikir","Pembelajaran yang baik tidak hanya memberi jawaban, tetapi juga mengajak kami menyusun pertanyaan. Terima kasih karena mendorong kami berpikir lebih dalam."],
+["Untuk Hari-Hari Sibuk","Di tengah kesibukan, terima kasih karena Ibu tetap menjalankan peran sebagai pendidik. Semoga Ibu selalu diberi kesehatan, kelancaran, dan waktu untuk beristirahat."],
+["Kebaikan yang Menular","Apa yang kami terima dari Ibu semoga dapat kami bawa saat berinteraksi dengan orang lain. Terima kasih telah menjadi bagian dari rantai kebaikan itu."],
+["Menghargai Perbedaan","Setiap mahasiswa datang dengan pengalaman dan cara belajar berbeda. Terima kasih karena proses pendidikan memberi kami kesempatan berkembang bersama."],
+["Semoga Selalu Sehat","Di balik peran sebagai dosen, Ibu juga manusia yang perlu menjaga diri. Kami berharap Ibu selalu sehat, bahagia, dan punya waktu untuk hal-hal yang disukai."],
+["Satu Langkah Lebih Baik","Kami mungkin belum sampai pada tujuan yang diimpikan, tetapi setiap pembelajaran membawa kami satu langkah lebih dekat. Terima kasih telah mengarahkan langkah kecil itu."],
+["Kenangan di Kelas","Suatu hari nanti, kami akan mengingat pertemuan-pertemuan di kelas ini. Semoga kenangan itu membawa rasa hangat dan mengingatkan kami pada orang-orang yang membantu kami bertumbuh."],
+["Terima Kasih atas Kepercayaan","Kepercayaan memberi ruang bagi seseorang untuk menunjukkan kemampuannya. Terima kasih atas kesempatan dan tanggung jawab yang diberikan kepada kami."],
+["Ilmu yang Bermanfaat","Harapan terbesar dari belajar adalah ilmu yang dapat digunakan untuk hal baik. Semoga ilmu dari Ibu menjadi manfaat bagi kami dan kebaikan yang terus mengalir."],
+["Untuk Senyum Ibu","Kami berharap hari-hari Ibu dipenuhi lebih banyak alasan untuk tersenyum. Semoga hal-hal baik datang dari arah yang tidak disangka."],
+["Tidak Selalu Mudah","Proses mengajar dan belajar tidak selalu berjalan mulus. Terima kasih karena tetap berusaha melewati tantangan bersama kami. Semoga setiap kesulitan diganti kemudahan."],
+["Mendorong Rasa Ingin Tahu","Rasa ingin tahu membuat kami terus bertanya dan mencari tahu. Terima kasih telah menjadi bagian dari perjalanan kami mengenali hal-hal baru."],
+["Tentang Harapan","Kami punya banyak harapan untuk masa depan, dan pendidikan menjadi salah satu jalan untuk mendekatinya. Terima kasih telah membekali kami dengan pengetahuan dan pengalaman."],
+["Sebuah Apresiasi","Surat ini sederhana, tetapi kami menulisnya sebagai bentuk apresiasi yang tulus. Terima kasih atas dedikasi, perhatian, dan waktu yang telah Ibu berikan."],
+["Terus Bertumbuh Bersama","Belajar adalah proses sepanjang hidup. Semoga Ibu juga terus menemukan hal-hal baru yang menyenangkan dalam perjalanan profesional maupun pribadi."],
+["Doa Baik untuk Ibu","Semoga setiap langkah Ibu dimudahkan, setiap pekerjaan diberi kelancaran, dan setiap kebaikan kembali dengan cara terbaik. Kami mendoakan kesehatan dan kebahagiaan untuk Ibu."],
+["Jejak yang Tertinggal","Apa yang diajarkan dengan ketulusan dapat meninggalkan jejak panjang. Kami berharap hal-hal baik dari pembelajaran bersama Ibu akan terus kami ingat."],
+["Dari Kami yang Belajar","Kami datang dengan latar belakang, pemahaman, dan tujuan berbeda. Terima kasih telah membersamai kami dalam satu bagian perjalanan akademik ini."],
+["Selamat Bertambah Bahagia","Di momen istimewa ini, kami berharap kebahagiaan selalu punya tempat dalam hari-hari Ibu. Semoga usia dan pengalaman membawa semakin banyak hal baik."],
+["Surat Terakhir, Bukan Akhir Apresiasi","Empat puluh dua surat ini hanyalah cara kecil kami menyampaikan rasa terima kasih. Apresiasi kami lebih besar daripada yang dapat ditampung halaman ini. Semoga Ibu selalu sehat, bahagia, dan terus menginspirasi."],
+["Satu Ucapan dari 42 Hati","Bu Novita, mungkin setiap dari kami memiliki cara berbeda untuk mengungkapkan rasa terima kasih. Namun, melalui 42 surat ini, kami ingin menyampaikan satu hal yang sama: kami menghargai kehadiran, ilmu, dan perhatian Ibu. Selamat merayakan hari istimewa. Semoga tahun ini membawa kesehatan, ketenangan, kebahagiaan, dan banyak alasan untuk tersenyum. Terima kasih sudah menjadi bagian dari perjalanan Kelas C. ♡"]
+];
+const colors=[["#fff0f2","#e9b8c5","#b96d85","🌷"],["#fff4d9","#e7cf8c","#9d7b37","🎀"],["#edf5ff","#b7cce9","#637fae","☁️"],["#f1f8e9","#c4d6a6","#718b54","🌿"],["#f6efff","#d2bce9","#8b6aaa","🦋"],["#fff0e6","#e9c0a3","#b77957","🍑"],["#fff0f7","#e5b6d0","#ad6c91","🐱"]];
+const symbols=["♡","✿","☼","✧","❀","☆","☁","❁","♫","♧","✦"];
+let active=0;
+function openLetters(){
+  const cover=document.getElementById('cover'), main=document.getElementById('main'), env=document.querySelector('.env');
+  if(cover.classList.contains('hidden')) return;
+  env.classList.add('opening');
+  setTimeout(()=>{cover.classList.add('hidden');main.classList.remove('hidden');main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');scrollTo(0,0)},650);
+}
+function draw(){
+  const grid = document.getElementById('grid');
+  grid.replaceChildren();
+  // Render setiap surat berdasarkan urutan dalam array topics.
+  for(let i = 0; i < topics.length; i++){
+    const t = topics[i];
+    const c = colors[i % colors.length];
+    const card = document.createElement('button');
+    card.className = 'tile';
+    card.dataset.term = t[0].toLowerCase();
+    card.style.cssText = `--paper:${c[0]};--edge:${c[1]};--accent:${c[2]};--shade:${c[1]};--i:${i}`;
+    card.innerHTML = `<span class="num">NO. ${String(i+1).padStart(2,'0')} / 42</span><span class="symbol">${symbols[i % symbols.length]}</span><span class="theme">${t[0]}</span><span class="sticker">${c[3]}</span>`;
+    card.addEventListener('click', () => show(i));
+    grid.appendChild(card);
+  }
+  // Angka ini dihitung dari jumlah kartu yang benar-benar masuk ke halaman.
+  document.getElementById('count').textContent = `${grid.children.length} dari 42 surat`;
+}
+function filterCards(){let q=document.getElementById('search').value.toLowerCase(),n=0;document.querySelectorAll('.tile').forEach(b=>{let ok=b.dataset.term.includes(q);b.classList.toggle('hidden',!ok);if(ok)n++});document.getElementById('count').textContent=n+' dari 42 surat'}
+function show(i){
+  active=i;
+  const modal=document.getElementById('modal');
+  document.getElementById('no').textContent=`SURAT ${String(i+1).padStart(2,'0')} DARI 42`;
+  document.getElementById('title').textContent=topics[i][0];
+  const letterBody=document.getElementById('body');
+  letterBody.textContent=topics[i][1];
+  // Warna isi surat mengikuti aksen kartu yang sedang dibuka.
+  letterBody.style.setProperty('color', colors[i % colors.length][2], 'important');
+  modal.classList.remove('hidden','closing');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.add('open')));
+}
+function closeLetter(){
+  const modal=document.getElementById('modal');
+  if(modal.classList.contains('hidden')||modal.classList.contains('closing')) return;
+  modal.classList.remove('open');modal.classList.add('closing');
+  setTimeout(()=>{modal.classList.add('hidden');modal.classList.remove('closing')},300);
+}
+function move(d){const modal=document.getElementById('modal');modal.classList.remove('open');setTimeout(()=>show((active+d+42)%42),120)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter();if(!document.getElementById('modal').classList.contains('hidden')){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reduce-motion')}
+draw();
+</script></body></html>
